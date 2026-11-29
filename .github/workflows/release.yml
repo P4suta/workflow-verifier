@@ -19,7 +19,7 @@ concurrency:
 jobs:
   release_evidence:
     name: Verify candidate C and evidence-only child E
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     timeout-minutes: 10
     outputs:
       attestation: ${{ steps.evidence.outputs.attestation }}
@@ -77,7 +77,7 @@ jobs:
   assemble:
     name: Promote exact verified assets without rebuilding
     needs: [release_evidence, performance, mutation, quality]
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     timeout-minutes: 10
     permissions:
       contents: read
@@ -122,7 +122,7 @@ jobs:
   publish_crate:
     name: Publish the commit-bound crates.io package
     needs: [assemble, mutation, quality, release_evidence]
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     timeout-minutes: 45
     environment: crate-publication
     permissions:
