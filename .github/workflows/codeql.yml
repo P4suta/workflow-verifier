@@ -19,7 +19,7 @@ concurrency:
 jobs:
   interpreted:
     name: Analyze ${{ matrix.language }}
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     timeout-minutes: 45
     permissions:
       actions: read # Let CodeQL inspect workflow metadata for the Actions language.
@@ -46,7 +46,7 @@ jobs:
 
   rust:
     name: Analyze rust
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     timeout-minutes: 60
     permissions:
       actions: read # Let CodeQL inspect workflow metadata consistently across jobs.
